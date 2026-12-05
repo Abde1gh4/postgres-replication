@@ -1,0 +1,8 @@
+# Add on DB1 AND DB2, BEFORE any generic all/0.0.0.0/0 rule (first match wins)
+# TYPE  DATABASE     USER          ADDRESS             METHOD
+host    replication  repl_user     192.168.10.12/32    scram-sha-256   # DB2 -> DB1
+host    replication  repl_user     192.168.10.11/32    scram-sha-256   # DB1 -> DB2 (after failover)
+host    all          repl_user     192.168.10.13/32    scram-sha-256   # Pgpool
+host    all          pgpool_check  192.168.10.13/32    scram-sha-256
+host    all          app_user      192.168.10.13/32    scram-sha-256
+host    all          postgres      192.168.10.13/32    scram-sha-256

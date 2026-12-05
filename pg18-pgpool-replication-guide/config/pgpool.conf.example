@@ -1,0 +1,40 @@
+# /etc/pgpool2/pgpool.conf — key settings (restart pgpool2 after changes)
+listen_addresses = '*'
+port = 9999
+
+backend_hostname0 = '192.168.10.11'
+backend_port0 = 5432
+backend_weight0 = 0
+backend_flag0 = 'ALWAYS_PRIMARY'
+backend_data_directory0 = '/var/lib/postgresql/18/main'
+
+backend_hostname1 = '192.168.10.12'
+backend_port1 = 5432
+backend_weight1 = 1
+backend_flag1 = 'DISALLOW_TO_FAILOVER'
+backend_data_directory1 = '/var/lib/postgresql/18/main'
+
+backend_clustering_mode = 'streaming_replication'
+load_balance_mode = on
+
+sr_check_period = 10
+sr_check_user = 'repl_user'
+sr_check_database = 'postgres'
+
+health_check_period = 10
+health_check_timeout = 20
+health_check_user = 'repl_user'
+health_check_max_retries = 5
+health_check_retry_delay = 3
+
+num_init_children = 64
+max_pool = 4
+connection_cache = on
+client_idle_limit = 600
+
+pid_file_name = '/var/run/pgpool/pgpool.pid'
+logdir = '/var/log/pgpool2'
+
+enable_pool_hba = on
+log_statement = on
+log_per_node_statement = on
