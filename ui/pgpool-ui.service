@@ -1,0 +1,14 @@
+# /etc/systemd/system/pgpool-ui.service
+[Unit]
+Description=Pgpool routing tester UI
+After=network-online.target
+
+[Service]
+User=pgpoolui   # change to the Linux user that runs the app
+WorkingDirectory=/opt/pgpool-ui
+EnvironmentFile=/opt/pgpool-ui/.env
+ExecStart=/opt/pgpool-ui/venv/bin/python app.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+# Append to /etc/postgresql/16/main/pg_hba.conf on DB1 AND DB2, then reload
+# TYPE  DATABASE     USER                         ADDRESS             METHOD
+host    replication  repl_user                    192.168.10.11/32    scram-sha-256   # DB1 (used after failover)
+host    replication  repl_user                    192.168.10.12/32    scram-sha-256   # DB2
+host    all          repl_user,app_user,postgres  192.168.10.13/32    scram-sha-256   # Pgpool
+host    all          app_user                     192.168.10.0/24     scram-sha-256   # direct lab tests (remove in prod)

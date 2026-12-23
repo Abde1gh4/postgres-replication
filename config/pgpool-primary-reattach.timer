@@ -1,0 +1,11 @@
+# /etc/systemd/system/pgpool-primary-reattach.timer
+[Unit]
+Description=Check every 30 s whether the Pgpool primary can be re-attached
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

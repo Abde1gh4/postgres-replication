@@ -1,0 +1,17 @@
+# secrets and local files
+ui/.env
+*.env
+!*.env.example
+.pgpass
+.pcppass
+.pgpoolkey
+pool_passwd
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# test outputs
+*.csv

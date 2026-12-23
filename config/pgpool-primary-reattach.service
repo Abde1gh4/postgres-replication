@@ -1,0 +1,9 @@
+# /etc/systemd/system/pgpool-primary-reattach.service
+[Unit]
+Description=Re-attach Pgpool primary node when it is back and safe
+After=pgpool2.service
+
+[Service]
+Type=oneshot
+User=postgres
+ExecStart=/usr/local/bin/pgpool-primary-reattach.sh
